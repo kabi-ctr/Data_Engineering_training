@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-file = Path('data/raw/train2026-11-18.json')
+file = Path('realDataWork/data/raw/train2026-11-18.json')
 
 with file.open('r',encoding= "utf-8") as file:
     trains = json.load(file)

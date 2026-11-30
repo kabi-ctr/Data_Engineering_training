@@ -1,7 +1,7 @@
 import sqlite3
 from cleanData import get_clean_train
 import json
-connection = sqlite3.connect("../database/trains.db")
+connection = sqlite3.connect("database/trains.db")
 cursor = connection.cursor()
 
 cursor.execute("PRAGMA foreign_key = ON")
@@ -77,7 +77,7 @@ connection.commit()
 
 
 with open(
-    "data/raw/train2026-11-18.json",
+    "realDataWork/data/raw/train2026-11-18.json",
     "r",
     encoding="utf-8") as file:
     raw_trains = json.load(file)
@@ -123,7 +123,7 @@ cursor.executemany("""
     )
     VALUES (?, ?, ?, ?, ?, ?)
 """, event_rows)
-
+connection.commit()
 # cursor.execute("SELECT * FROM timetable_events WHERE train_number =2")
 # train1 = cursor.fetchall()
 # print(train1)
